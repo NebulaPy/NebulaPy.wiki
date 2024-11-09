@@ -7,8 +7,7 @@ from NebulaPy.tools import util
 
 # Directory paths for input and output
 silo_dir = '/path/to/your/silo/files'          # Directory containing the silo files
-output_dir = '/path/to/your/output/images'      # Directory for saving output images
-filebase = 'BN_grad_d2l4n128'                   # Base name of the silo files
+filebase = 'BN_grad_d2l4n128'                  # Base name of the silo files
 
 # Define the time range and batch settings
 start_time = 0.0         # Starting time of the batch (in specified units)
