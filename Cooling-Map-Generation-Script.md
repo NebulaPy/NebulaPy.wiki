@@ -104,4 +104,4 @@ for step, silo_instant in enumerate(batched_silos):
 3. **Run Script**: Execute the script to generate cooling maps across time steps.
 
 ### Notes
-- Ensure `NebulaPy` and it database are installed.
+- Ensure that `NebulaPy` and its database are installed.
