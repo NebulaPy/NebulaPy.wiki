@@ -1,5 +1,3 @@
-# Cooling Map Generation Script
-
 Python script designed to process pion multi-ion simulation data to generate cooling rate maps for visual analysis.
 
 ## Overview
