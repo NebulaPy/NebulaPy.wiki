@@ -1,5 +1,3 @@
-# Batching Silo Files
-
 This example demonstrates how to batch-process silo files based on user-defined parameters such as `start_time`, `finish_time`, `time_unit`, and `out_frequency`.
 
 ```python
