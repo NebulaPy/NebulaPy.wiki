@@ -99,6 +99,9 @@ for step, silo_instant in enumerate(batched_silos):
         cooling_function_map[level] = norm * ne[level] * n_ion[level] * cooling_rate_map[level]
 ```
 
+#### Visualization  
+   The maps are visualized using Matplotlib, with custom colorbars.
+
 ### Usage
 
 1. **Configure Paths**: Set `silo_dir` and `output_dir` to appropriate locations for silo files and output images.
