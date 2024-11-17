@@ -41,8 +41,6 @@ ion = 'O4+'
 The script groups simulation files by time using the `batch_silos` function from the `NebulaPy.tools` module.
 
 ```python
-start_time = 0.0
-finish_time = 85.0
 batched_silos = util.batch_silos(
     silo_dir,
     filebase,
@@ -96,7 +94,6 @@ for step, silo_instant in enumerate(batched_silos):
             temperature=temperature[level], ne=ne[level])
         cooling_rate_map[level] = level_cooling_rate_map
 
-
     cooling_function_map = [np.zeros(shape) for shape in shape_list]
     for level in range(N_grid_level):
         cooling_function_map[level] = norm * ne[level] * n_ion[level] * cooling_rate_map[level]
@@ -110,4 +107,4 @@ for step, silo_instant in enumerate(batched_silos):
 3. **Run Script**: Execute the script to generate cooling maps across time steps.
 
 ### Notes
-- Ensure that `NebulaPy` and its database are installed.
+- Ensure that `NebulaPy` and its database are installed to compute cooling maps.
