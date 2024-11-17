@@ -5,6 +5,7 @@ The code processes a series of silo files (simulation data files) containing dat
 - Batching the silo files by simulation time.
 - Extracting geometric and chemical information.
 - Calculating cooling rate maps across grid levels.
+- Compute normalized cooling fucntion maps across grid levels. 
 - Visualizing and saving these cooling maps as images.
 
 ### Dependencies
@@ -29,10 +30,10 @@ import matplotlib.pyplot as plt
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 from matplotlib.ticker import MultipleLocator, ScalarFormatter
 
-output_dir = '/home/tony/Desktop/multi-ion-bowshock/sims/HHeCNO_images'
-silo_dir = '/home/tony/Desktop/multi-ion-bowshock/sims/HHeCNO'
-filebase = 'BN_grad_d2l4n128'
-ion = 'H'
+output_dir = '/path/to/output/images'
+silo_dir = '/path/to/silo/files'
+filebase = 'simulation_file_base_name'
+ion = 'O4+'
 ```
 
 #### 2. Batch Processing of Silo Files
@@ -79,7 +80,7 @@ cooling = nebula.cooling(
 
 #### 5. Loop Through Time Instants and Generate Cooling Maps
 
-The code iterates through each batched silo file, extracting parameters and computing a cooling map for each grid level.
+The code iterates through each batched silo file, extracting parameters (density, temperature, electron number density, ion number density) and computing the cooling rate and cooling function maps.
 
 ```python
 for step, silo_instant in enumerate(batched_silos):
@@ -87,13 +88,18 @@ for step, silo_instant in enumerate(batched_silos):
     density = pion.get_parameter('Density', silo_instant)
     temperature = pion.get_parameter('Temperature', silo_instant)
     ne = pion.get_ne(silo_instant)
-    cooling_map = [np.zeros(shape) for shape in [arr.shape for arr in density]]
+    n_ion = pion.get_ion_number_density(ion, silo_instant)
 
+    cooling_rate_map = [np.zeros(shape) for shape in shape_list]
     for level in range(N_grid_level):
-        level_cooling_map = cooling.generate_cooling_map(
-            temperature=temperature[level], ne=ne[level]
-        )
-        cooling_map[level] = level_cooling_map
+        level_cooling_rate_map = cooling.generate_cooling_rate_map(
+            temperature=temperature[level], ne=ne[level])
+        cooling_rate_map[level] = level_cooling_rate_map
+
+
+    cooling_function_map = [np.zeros(shape) for shape in shape_list]
+    for level in range(N_grid_level):
+        cooling_function_map[level] = norm * ne[level] * n_ion[level] * cooling_rate_map[level]
 ```
 
 ### Usage
