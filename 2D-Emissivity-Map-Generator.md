@@ -1,6 +1,3 @@
-
-# Multi-Ion Emissivity Map Calculation and Visualization
-
 ## Overview
 This script is designed to calculate and visualize the emissivity maps of specific ion emission lines, using astrophysical simulation data. It leverages the `NebulaPy` package and other libraries like `Astropy`, `Matplotlib`, and `Numpy` to process simulation data (silo files) and generate emissivity maps for ions such as `O2+` (Oxygen IV). These maps are then saved as high-resolution images in a specified output directory.
 
