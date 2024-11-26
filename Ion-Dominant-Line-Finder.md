@@ -10,13 +10,12 @@ It processes silo file snapshots, computes emission lines based on grid-level da
 3. **Emission Line Analysis**: Determines the most significant emission lines for each ion, organized by grid level.
 4. **Structured Output**: Saves detailed results in a text file, including wavelengths and emissivities.
 
----
 
 ## Code Overview
 
 ### 1. **Configuration**
 
-# Define simulation and output directories
+```python
 output_dir = '/home/tony/Desktop/multi-ion-bowshock/sims/HHeCNO_images'
 silo_dir = '/home/tony/Desktop/multi-ion-bowshock/sims/HHeCNO'
 filebase = 'BN_grad_d2l4n128'
@@ -25,12 +24,13 @@ filebase = 'BN_grad_d2l4n128'
 ion_list = ['H1+', 'He1+', 'C2+', 'N1+', 'N2+', 'O1+', 'O2+', 'Ne1+', 'Ne2+', 'S1+', 'S2+', 'S3+']
 ```
 
----
+define simulation, output directories and lion list
+
 
 ### 2. **Batching Silo Files**
+
 The `batch_silos` function groups silo files for analysis over the defined simulation time range.
 
----
 
 ### 3. **Loading Chemistry and Geometry**
 
