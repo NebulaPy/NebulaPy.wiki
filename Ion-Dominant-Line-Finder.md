@@ -61,13 +61,7 @@ Filters the user-defined list of ions to include only those present in the simul
 ### 5. **Analyzing Dominant Lines**
 
 ```python
-
-    for ion in ion_list:
-        ion_lines = nebula.line_emission(ion=ion, verbose=True)
-        dominant_lines = ion_lines.get_dominant_lines(
-            temperature=temperature, ne=ne, Nlines=10, geometry_container=geometry
-        )
-
+dominant_lines = ion_lines.get_dominant_lines(temperature=temperature, ne=ne, Nlines=10, geometry_container=geometry)
 ---
 
 ## Example Output File
