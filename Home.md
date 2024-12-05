@@ -13,6 +13,6 @@ Welcome to the NebulaPy wiki!
 + run `pip install .` to install 
 + run `install-database` from NebulaPy root directory to download all the stellar atmosphere SEDs (needs ~270MB).
 
-Once everything is installed, go to `NebulaPy/problems` and run `python3 atlas_sed.py` after changing the paths in the python script to be appropriate for your chianti and nebulapy installations.  This should generate a lot of SED plots and some C++ source code in a text file that can be added to the PION source code for running simulations.
+Once everything is installed, go to `NebulaPy/problems` and run `python3 atlas_sed.py` after changing the paths in the python script to be appropriate for your chianti and nebulapy installations.  This should generate a lot of SED plots and some C++ source code in a text file that can be added to the PION source code for running simulations.  More info in [Make Atlas Binned SED](Make-Atlas-Binned-SED) on this task.
 
 
