@@ -1,1 +1,1 @@
-hiiii
+This script can generate an SED that go through different sed models for different effective temperature as we specify.
