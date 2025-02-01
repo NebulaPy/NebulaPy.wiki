@@ -39,7 +39,9 @@ pion.load_chemistry()
 pion.load_geometry(batched_silos[0])
 
 geometry = pion.geometry_container
-N_grid_level = geometry['Nlevels']
+N_grid_level = geometry['Nlevel']
+grid_mask = geometry['mask']
+cell_volume = pion.get_cylindrical_cell_volume().value
 ```
 
 This section initializes the `Pion` class, loads chemistry data, and extracts geometry information from the silo file.
