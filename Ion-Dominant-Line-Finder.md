@@ -1,5 +1,3 @@
-## Overview
-
 The **Ion Dominant Line Finder** is a Python script designed to identify the dominant spectral lines for ions in astrophysical simulations. 
 It processes silo file snapshots, computes emission lines based on grid-level data, and outputs the dominant lines for a list of ions.
 
