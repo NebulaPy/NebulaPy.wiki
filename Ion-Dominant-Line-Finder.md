@@ -49,8 +49,7 @@ This section initializes the `Pion` class, loads chemistry data, and extracts ge
 ### 4. **Filtering Ion List**
 
 ```python
-ion_list = [ion for ion in ion_list if pion.ion_check(ion, top_ion_check=True, terminate=False)]
-print(f"Filtered ion list: {ion_list}")
+ion_list = pion.ion_batch_check(ion_list=ion_list, top_ion_check=True, terminate=False)
 ```
 
 Filters the user-defined list of ions to include only those present in the simulation.
@@ -60,12 +59,12 @@ Filters the user-defined list of ions to include only those present in the simul
 ### 5. **Analyzing Dominant Lines**
 
 ```python
-   ion_lines = nebula.line_emission(ion=ion, verbose=True)
-   dominant_lines = ion_lines.get_dominant_lines(
-       temperature=temperature, ne=ne, Nlines=10, geometry_container=geometry
-      )
+   species_line_emission = nebula.line_emission(ion=ion, verbose=True)
+   dominant_lines = species_line_emission.get_species_dominant_lines(
+            temperature=temperature, ne=ne, species_density=n_species,
+            cell_volume=cell_volume, grid_mask=grid_mask, Nlines=16)
 ```
-The above function compute 10 dominant (with largest emissivity) lines of the ion.
+The above function compute 10 dominant (with largest luminosity) lines of the ion.
 
 ## Example Output File
 
