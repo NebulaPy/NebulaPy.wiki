@@ -39,6 +39,6 @@ echo "export NEBULAPYDB=NEBULAPY-DATABASE-DIRECTORY" >> ~/.bashrc
 # Reload your .bashrc
 source ~/.bashrc
 
-Once everything is installed, go to [NebulaPy GitHub](https://github.com/arunmathewofficial/NebulaPy)/problems/SEDs and run `python3 atlas_sed.py` after changing the paths in the python script to be appropriate for your chianti and nebulapy installations.  This should generate a lot of SED plots and some C++ source code in a text file that can be added to the PION source code for running simulations.  More info in [Make Atlas Binned SED](Make-Atlas-Binned-SED) on this task.
+Once everything is installed, go to https://github.com/arunmathewofficial/NebulaPy/problems/SEDs and run `python3 atlas_sed.py` after changing the paths in the python script to be appropriate for your chianti and nebulapy installations.  This should generate a lot of SED plots and some C++ source code in a text file that can be added to the PION source code for running simulations.  More info in [Make Atlas Binned SED](Make-Atlas-Binned-SED) on this task.
 
 
