@@ -2,17 +2,43 @@ Welcome to the NebulaPy wiki!
 
 ## Installation and setup on linux machine (debian/ubuntu)
 
-+ clone https://github.com/arunmathewofficial/NebulaPy.git to your computer
-+ pip install chiantipy, and other packages in NebulaPy/requirements.txt
-+ download chianti database https://download.chiantidatabase.org/CHIANTI_10.1_database.tar.gz (1GB download)
-+ unzip chianti database into a folder on your computer (5GB disk space needed)
-+ add an environmental variable to your .bashrc : `export XUVTOP=$HOME/MY_CHIANTI_DIRECTORY` to point to where the chianti database is located.
-+ install the python-silo interface using the script `install_silo.sh` in the NebulaPy root directory
-+ correct bug in path to silo library in local distribution (add `/lib` to end of path in pypion file in path like `${HOME}/.local/venv/lib/python3.11/site-packages/pypion/SiloHeader_data.py`, line 18)
-+ cd to NebulaPy
-+ run `pip install .` to install 
-+ run `install-database` from NebulaPy root directory to download all the stellar atmosphere SEDs (needs ~270MB).
+```bash
+# This will also install dependencies
+pip install NebulaPy
 
-Once everything is installed, go to `NebulaPy/problems` and run `python3 atlas_sed.py` after changing the paths in the python script to be appropriate for your chianti and nebulapy installations.  This should generate a lot of SED plots and some C++ source code in a text file that can be added to the PION source code for running simulations.  More info in [Make Atlas Binned SED](Make-Atlas-Binned-SED) on this task.
+# Download and set up the CHIANTI database (require ~1 GB disk space)
+wget https://download.chiantidatabase.org/CHIANTI_10.1_database.tar.gz
+
+# Extract it to a directory (~5 GB disk space required)
+tar -xzf CHIANTI_10.1_database.tar.gz -C CHIANTI-DATABASE-DIRECTORY
+
+# Add the following environmental variable to your .bashrc
+echo "export XUVTOP=CHIANTI-DATABASE-DIRECTORY" >> ~/.bashrc
+
+# Reload your .bashrc
+source ~/.bashrc
+
+# Install the Python-SILO interface:
+# Execute the following command from the NebulaPy root directory.
+install-silo
+
+# Fix the SILO library path in your local distribution:
+# Open the file:
+#   ${HOME}/.local/venv/lib/python3.11/site-packages/pypion/SiloHeader_data.py
+# Modify line 18 to append /lib to the path
+
+# To download the NebulaPy database:
+# Execute the following command from the NebulaPy root directory.
+# If a destination path is not specified, the download will default to the
+# root directory. This requires approximately 270 MB of additional space.
+download-database [destination_path]
+
+# Add environmental variable for NebulaPy Database
+echo "export NEBULAPYDB=NEBULAPY-DATABASE-DIRECTORY" >> ~/.bashrc
+
+# Reload your .bashrc
+source ~/.bashrc
+
+Once everything is installed, go to `[NebulaPy GitHub](https://github.com/arunmathewofficial/NebulaPy)/problems/SEDs` and run `python3 atlas_sed.py` after changing the paths in the python script to be appropriate for your chianti and nebulapy installations.  This should generate a lot of SED plots and some C++ source code in a text file that can be added to the PION source code for running simulations.  More info in [Make Atlas Binned SED](Make-Atlas-Binned-SED) on this task.
 
 
