@@ -1,14 +1,5 @@
 Python script designed to process pion multi-ion simulation data to generate cooling rate maps for visual analysis.
 
-The cooling maps for a chemical species $X$ are calculated using
-
-$$
-C_X = \left(m_{\rm H}/\rho_0\right)^2  n_e n_{\rm X} \, \Lambda_{\rm X} (n_e, T)
-$$
-
-at each computational cell. Here, $n_e$ and $n_{\rm X}$ represent the electron density and species density within a given cell. The cooling rates $\Lambda_{\rm X}$, which depend on electron density and temperature, are sourced from **NebulaPy**'s database. These rates account for bremsstrahlung, line radiation, and two-photon emission processes, covering a broad temperature range of $10-10^9$ K and electron densities spanning $1.0-10^6$ cm$^{-3}$. To ensure consistency, the normalization factor is chosen as $\left(m_{\rm H}/\rho_0\right)^2$, where $m_{\rm H}$ is the atomic mass of hydrogen. The reference density $\rho_0$ is set equal to the initial interstellar medium (ISM) density $\rho_0 = 10^{-23}$ g cm$^{-3}$.
-
-
 ## Overview
 The code processes a series of silo files (simulation data files) containing data for various ions in a multi-ion bowshock simulation. The main tasks include:
 - Batching the silo files by simulation time.
@@ -79,11 +70,18 @@ The `NebulaPy.cooling` class calculates cooling rates based on the density and t
 
 ```python
 cooling = nebula.cooling(
-    database='/home/tony/Desktop/NebulaPy/NebulaPy-DB',
     pion_ion=ion,
     verbose=True
 )
 ```
+The cooling maps for a chemical species $X$ are calculated using
+
+$$
+C_X = \left(m_{\rm H}/\rho_0\right)^2  n_e n_{\rm X} \, \Lambda_{\rm X} (n_e, T)
+$$
+
+at each computational cell. Here, $n_e$ and $n_{\rm X}$ represent the electron density and species density within a given cell. The cooling rates $\Lambda_{\rm X}$, which depend on electron density and temperature, are sourced from **NebulaPy**'s database. These rates account for bremsstrahlung, line radiation, and two-photon emission processes, covering a broad temperature range of $10-10^9$ K and electron densities spanning $1.0-10^6$ cm$^{-3}$. To ensure consistency, the normalization factor is chosen as $\left(m_{\rm H}/\rho_0\right)^2$, where $m_{\rm H}$ is the atomic mass of hydrogen. The reference density $\rho_0$ is set equal to the initial interstellar medium (ISM) density $\rho_0 = 10^{-23}$ g cm$^{-3}$.
+
 
 #### 5. Loop Through Time Instants and Generate Cooling Maps
 
