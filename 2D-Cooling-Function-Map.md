@@ -106,15 +106,8 @@ for step, silo_instant in enumerate(batched_silos):
         cooling_function_map[level] = norm * ne[level] * n_ion[level] * cooling_rate_map[level]
 ```
 
-#### 6. Visualization  
-   The maps are visualized using Matplotlib, with custom colorbars.
-
 ### Usage
 
 1. **Configure Paths**: Set `silo_dir` and `output_dir` to appropriate locations for silo files and output images.
 2. **Define Simulation Parameters**: Adjust `filebase`, `start_time`, and `finish_time` as needed.
 3. **Which Ion**: Specify which ion you would like to calculate.
-3. **Run Script**: Execute the script to generate cooling maps across time steps.
-
-### Notes
-- Ensure that `NebulaPy` and its database are installed to compute cooling maps.
